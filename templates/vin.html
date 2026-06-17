@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="vin-page">
+
+    <h1>
+        VIN-подбор запчастей
+    </h1>
+
+    <p>
+        Укажите VIN автомобиля и мы подберём нужные запчасти.
+    </p>
+
+    <form method="POST" class="vin-form">
+
+        <input
+            type="text"
+            name="vin"
+            placeholder="Введите VIN"
+            maxlength="17"
+            required
+        >
+
+        <input
+            type="text"
+            name="phone"
+            placeholder="Телефон"
+            required
+        >
+
+        <textarea
+            name="comment"
+            placeholder="Комментарий"
+        ></textarea>
+
+        <button class="btn">
+            Отправить заявку
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

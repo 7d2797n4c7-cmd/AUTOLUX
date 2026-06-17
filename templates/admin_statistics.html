@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>
+Аналитика продаж
+</h1>
+
+<div class="stats-grid">
+
+<div class="stat-card">
+
+<h2>
+{{ revenue }} ₸
+</h2>
+
+<p>
+Общая выручка
+</p>
+
+</div>
+
+</div>
+
+<!-- ================================= -->
+
+<h2 class="section-title">
+
+ТОП БРЕНДЫ
+
+</h2>
+
+<div class="admin-table">
+
+<table>
+
+<tr>
+
+<th>Марка</th>
+<th>Продаж</th>
+
+</tr>
+
+{% for b in brands %}
+
+<tr>
+
+<td>{{ b[0] }}</td>
+<td>{{ b[1] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+<!-- ================================= -->
+
+<h2 class="section-title">
+
+ТОП МОДЕЛИ
+
+</h2>
+
+<div class="admin-table">
+
+<table>
+
+<tr>
+
+<th>Модель</th>
+<th>Продаж</th>
+
+</tr>
+
+{% for m in models %}
+
+<tr>
+
+<td>{{ m[0] }}</td>
+<td>{{ m[1] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+<!-- ================================= -->
+
+<h2 class="section-title">
+
+ТОП ТОВАРЫ
+
+</h2>
+
+<div class="admin-table">
+
+<table>
+
+<tr>
+
+<th>Товар</th>
+<th>Продаж</th>
+
+</tr>
+
+{% for p in top_products %}
+
+<tr>
+
+<td>{{ p[0] }}</td>
+<td>{{ p[1] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

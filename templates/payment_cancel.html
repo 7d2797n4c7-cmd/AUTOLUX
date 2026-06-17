@@ -1,0 +1,112 @@
+<!-- ========================================= -->
+<!-- FULL templates/payment_cancel.html -->
+<!-- ========================================= -->
+
+{% extends "base.html" %}
+{% block content %}
+
+<div class="payment-page">
+
+<div class="payment-card">
+
+<div class="icon cancel-icon">
+✕
+</div>
+
+<h1>
+Оплата отменена
+</h1>
+
+<p>
+Платеж не был завершен
+</p>
+
+<a href="/" class="btn">
+Вернуться назад
+</a>
+
+</div>
+
+</div>
+
+<style>
+
+.payment-page{
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+min-height:70vh;
+}
+
+.payment-card{
+
+width:100%;
+max-width:650px;
+
+padding:60px;
+
+border-radius:34px;
+
+text-align:center;
+
+background:
+rgba(255,255,255,.05);
+
+border:
+1px solid rgba(255,255,255,.08);
+
+backdrop-filter:
+blur(16px);
+}
+
+.icon{
+
+width:120px;
+height:120px;
+
+margin:auto;
+
+margin-bottom:30px;
+
+border-radius:50%;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-size:64px;
+font-weight:900;
+}
+
+.cancel-icon{
+
+background:
+linear-gradient(
+135deg,
+#ff4d6d,
+#ff006e
+);
+}
+
+.payment-card h1{
+
+font-size:48px;
+font-weight:900;
+
+margin-bottom:16px;
+}
+
+.payment-card p{
+
+font-size:18px;
+
+opacity:.7;
+
+margin-bottom:34px;
+}
+
+</style>
+
+{% endblock %}

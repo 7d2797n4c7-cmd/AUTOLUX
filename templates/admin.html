@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="crm-layout">
+
+```
+<aside class="crm-sidebar">
+
+    <div class="crm-logo">
+        AUTOLUX
+        <span>CRM</span>
+    </div>
+
+    <nav class="crm-menu">
+
+
+        <a href="/admin/orders" class="crm-link">
+            📦 Заказы
+        </a>
+
+        <a href="/admin/customers" class="crm-link">
+            👥 Клиенты
+        </a>
+
+        <a href="/admin/statistics" class="crm-link">
+            📈 Аналитика
+        </a>
+
+        <a href="/logout" class="crm-link logout">
+            🚪 Выход
+        </a>
+
+    </nav>
+
+</aside>
+
+<main class="crm-content">
+
+    <div class="crm-top">
+
+        <div>
+            <h1>
+                Панель управления
+            </h1>
+
+            <p>
+                Мониторинг магазина и заказов
+            </p>
+        </div>
+
+    </div>
+
+    <div class="crm-kpi">
+
+        <div class="kpi-card">
+
+            <span>
+                Пользователи
+            </span>
+
+            <h2>
+                {{ users_count }}
+            </h2>
+
+        </div>
+
+        <div class="kpi-card">
+
+            <span>
+                Заказы
+            </span>
+
+            <h2>
+                {{ orders_count }}
+            </h2>
+
+        </div>
+
+    </div>
+
+                <tbody>
+
+                    {% for o in last_orders %}
+
+                    <tr>
+
+                        <td>{{ o[0] }}</td>
+
+                        <td>{{ o[1] }}</td>
+
+                        <td>{{ o[2] }} ₸</td>
+
+                        <td>{{ o[3] }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</main>
+```
+
+</div>
+
+{% endblock %}

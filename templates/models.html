@@ -1,0 +1,166 @@
+<!-- ========================================= -->
+<!-- templates/models.html -->
+<!-- ========================================= -->
+
+{% extends "base.html" %}
+{% block content %}
+
+<div class="brand-header">
+
+<img
+src="{{ brand[2] }}"
+class="brand-logo"
+>
+
+<div>
+
+<h1>
+{{ brand[1] }}
+</h1>
+
+<p>
+Выберите модель автомобиля
+</p>
+
+</div>
+
+</div>
+
+<div class="models-grid">
+
+{% for m in models %}
+
+<a
+href="/model/{{ m[0] }}?tab=to"
+class="model-card"
+>
+
+<div class="model-name">
+{{ m[1] }}
+</div>
+
+<div class="model-arrow">
+→
+</div>
+
+</a>
+
+{% endfor %}
+
+</div>
+
+<style>
+
+.brand-header{
+
+display:flex;
+align-items:center;
+gap:30px;
+
+margin-bottom:50px;
+}
+
+.brand-logo{
+
+width:110px;
+height:110px;
+
+object-fit:contain;
+}
+
+.brand-header h1{
+
+font-size:68px;
+font-weight:900;
+}
+
+.brand-header p{
+
+opacity:.7;
+
+font-size:18px;
+
+margin-top:10px;
+}
+
+.models-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(260px,1fr));
+
+gap:24px;
+}
+
+.model-card{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:28px;
+
+border-radius:28px;
+
+background:
+rgba(255,255,255,.05);
+
+border:
+1px solid rgba(255,255,255,.08);
+
+text-decoration:none;
+
+color:white;
+
+transition:.25s;
+}
+
+.model-card:hover{
+
+transform:
+translateY(-8px);
+
+background:
+linear-gradient(
+135deg,
+rgba(0,255,231,.14),
+rgba(139,92,246,.12)
+);
+
+border:
+1px solid rgba(0,255,231,.18);
+}
+
+.model-name{
+
+font-size:28px;
+font-weight:800;
+}
+
+.model-arrow{
+
+font-size:34px;
+
+opacity:.5;
+}
+
+@media(max-width:700px){
+
+.brand-header{
+
+flex-direction:column;
+
+text-align:center;
+}
+
+.brand-header h1{
+
+font-size:42px;
+}
+
+}
+
+</style>
+
+{% endblock %}

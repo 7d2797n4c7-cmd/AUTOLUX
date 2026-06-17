@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>
+Клиенты
+</h1>
+
+<div class="admin-table">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Логин</th>
+<th>Заказов</th>
+<th>Потрачено</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for c in customers %}
+
+<tr>
+
+<td>{{ c[0] }}</td>
+<td>{{ c[1] }}</td>
+<td>{{ c[2] }}</td>
+<td>{{ c[3] }} ₸</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

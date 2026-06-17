@@ -1,0 +1,419 @@
+<!-- ========================================= -->
+<!-- FULL templates/catalog.html -->
+<!-- FIXED VERSION -->
+<!-- ========================================= -->
+
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ========================================= -->
+<!-- HEADER -->
+<!-- ========================================= -->
+
+<div class="catalog-header">
+
+    <div>
+
+        <h1>
+            {{ model[1] }}
+        </h1>
+
+        <p>
+            Каталог товаров и запчастей
+        </p>
+
+    </div>
+
+</div>
+
+<!-- ========================================= -->
+<!-- TABS -->
+<!-- ========================================= -->
+
+<div class="catalog-tabs">
+
+    <a
+    href="/model/{{ model[0] }}?tab=to"
+    class="{% if tab == 'to' %}active-tab{% endif %}"
+    >
+        ТО
+    </a>
+
+    <a
+    href="/model/{{ model[0] }}?tab=parts"
+    class="{% if tab == 'parts' %}active-tab{% endif %}"
+    >
+        Запчасти
+    </a>
+
+</div>
+
+<!-- ========================================= -->
+<!-- FILTERS -->
+<!-- ========================================= -->
+
+<form class="filters">
+
+    <input
+    type="text"
+    name="search"
+    placeholder="Поиск..."
+    value="{{ request.args.get('search','') }}"
+    >
+
+    <select name="brand">
+
+        <option value="">
+            Все бренды
+        </option>
+
+        {% for b in brands %}
+
+        <option
+        value="{{ b[0] }}"
+        {% if request.args.get('brand') == b[0] %}
+        selected
+        {% endif %}
+        >
+
+            {{ b[0] }}
+
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <input
+    type="hidden"
+    name="tab"
+    value="{{ tab }}"
+    >
+
+    <button class="btn">
+        Найти
+    </button>
+
+</form>
+
+<!-- ========================================= -->
+<!-- PRODUCTS -->
+<!-- ========================================= -->
+
+<div class="products-grid">
+
+    {% for p in products %}
+
+    <div class="product-card">
+
+        <!-- IMAGE -->
+
+        <img
+        src="{{ p[4] }}"
+        class="product-image"
+        >
+
+        <!-- INFO -->
+
+        <div class="product-content">
+
+            <h2>
+                {{ p[1] }}
+            </h2>
+
+            <p>
+                {{ p[2] }}
+            </p>
+
+            <div class="product-brand">
+                {{ p[5] }}
+            </div>
+
+            <div class="product-price">
+                {{ p[3] }} ₸
+            </div>
+
+            <!-- ========================================= -->
+            <!-- BUTTONS -->
+            <!-- ========================================= -->
+
+            <div class="product-actions">
+
+                <a
+                href="/buy/{{ p[0] }}"
+                class="btn"
+                >
+                    Заказать
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<style>
+
+/* ========================================= */
+/* HEADER */
+/* ========================================= */
+
+.catalog-header{
+
+margin-bottom:34px;
+}
+
+.catalog-header h1{
+
+font-size:64px;
+font-weight:900;
+}
+
+.catalog-header p{
+
+opacity:.7;
+
+margin-top:12px;
+}
+
+/* ========================================= */
+/* TABS */
+/* ========================================= */
+
+.catalog-tabs{
+
+display:flex;
+gap:18px;
+
+margin-bottom:30px;
+}
+
+.catalog-tabs a{
+
+padding:
+14px 24px;
+
+border-radius:18px;
+
+background:
+rgba(255,255,255,.05);
+
+border:
+1px solid rgba(255,255,255,.08);
+
+text-decoration:none;
+
+color:white;
+
+font-weight:700;
+
+transition:.25s;
+}
+
+.active-tab{
+
+background:
+linear-gradient(
+135deg,
+rgba(0,255,231,.18),
+rgba(139,92,246,.16)
+);
+
+border:
+1px solid rgba(0,255,231,.18);
+}
+
+/* ========================================= */
+/* FILTERS */
+/* ========================================= */
+
+.filters{
+
+display:flex;
+gap:16px;
+
+margin-bottom:34px;
+
+flex-wrap:wrap;
+}
+
+.filters input,
+.filters select{
+
+height:58px;
+
+padding:0 18px;
+
+border:none;
+
+border-radius:18px;
+
+background:
+rgba(255,255,255,.06);
+
+color:white;
+
+outline:none;
+}
+
+.filters select option{
+
+background:#09111f;
+}
+
+/* ========================================= */
+/* GRID */
+/* ========================================= */
+
+.products-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(320px,1fr));
+
+gap:28px;
+}
+
+/* ========================================= */
+/* CARD */
+/* ========================================= */
+
+.product-card{
+
+border-radius:30px;
+
+overflow:hidden;
+
+background:
+rgba(255,255,255,.05);
+
+border:
+1px solid rgba(255,255,255,.08);
+
+transition:.3s;
+
+backdrop-filter:
+blur(14px);
+}
+
+.product-card:hover{
+
+transform:
+translateY(-8px);
+
+box-shadow:
+0 20px 60px rgba(0,0,0,.3);
+}
+
+/* ========================================= */
+/* IMAGE */
+/* ========================================= */
+
+.product-image{
+
+width:100%;
+height:240px;
+
+object-fit:cover;
+}
+
+/* ========================================= */
+/* CONTENT */
+/* ========================================= */
+
+.product-content{
+
+padding:26px;
+}
+
+.product-content h2{
+
+font-size:28px;
+font-weight:900;
+
+margin-bottom:14px;
+}
+
+.product-content p{
+
+opacity:.7;
+
+line-height:1.6;
+
+margin-bottom:18px;
+}
+
+/* ========================================= */
+/* BRAND */
+/* ========================================= */
+
+.product-brand{
+
+display:inline-block;
+
+padding:
+10px 16px;
+
+border-radius:16px;
+
+background:
+rgba(255,255,255,.06);
+
+margin-bottom:20px;
+}
+
+/* ========================================= */
+/* PRICE */
+/* ========================================= */
+
+.product-price{
+
+font-size:34px;
+font-weight:900;
+
+margin-bottom:24px;
+
+color:#00ffe7;
+}
+
+/* ========================================= */
+/* ACTIONS */
+/* ========================================= */
+
+.product-actions{
+
+display:flex;
+gap:14px;
+}
+
+/* ========================================= */
+/* MOBILE */
+/* ========================================= */
+
+@media(max-width:900px){
+
+.catalog-header h1{
+
+font-size:42px;
+}
+
+.products-grid{
+
+grid-template-columns:1fr;
+}
+
+.filters{
+
+flex-direction:column;
+}
+
+}
+
+</style>
+
+{% endblock %}

@@ -1,0 +1,228 @@
+<!-- ========================================= -->
+<!-- FULL templates/base.html -->
+<!-- ========================================= -->
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+>
+
+<title>AUTOLUX</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link
+href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+rel="stylesheet"
+>
+
+<!-- ========================================= -->
+<!-- CSS -->
+<!-- ========================================= -->
+
+<link
+rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}"
+>
+
+</head>
+
+<body>
+
+<!-- ========================================= -->
+<!-- BACKGROUND -->
+<!-- ========================================= -->
+
+<div class="bg">
+
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+</div>
+
+<div class="noise"></div>
+
+<div class="vignette"></div>
+
+<!-- ========================================= -->
+<!-- NAVBAR -->
+<!-- ========================================= -->
+
+<div class="navbar">
+
+    <!-- ========================================= -->
+    <!-- LOGO -->
+    <!-- ========================================= -->
+
+    <a href="/" class="brand-link">
+
+        <div class="brand">
+            AUTOLUX
+        </div>
+
+    </a>
+
+    <!-- ========================================= -->
+    <!-- NAVIGATION -->
+    <!-- ========================================= -->
+
+   <div class="nav-links">
+
+    <button
+        onclick="openCatalog()"
+        class="catalog-btn"
+    >
+        Каталог
+    </button>
+
+    <a href="/vin" class="nav-link vin-link">
+        VIN-подбор
+    </a>
+
+    <a href="/profile" class="nav-link">
+        Мои заказы
+    </a>
+    
+
+</div>
+
+        <!-- PROFILE -->
+
+        {% if session.get("username") %}
+
+        <a href="/profile" class="profile-btn">
+
+            <div class="profile-avatar">
+                {{ session["username"][0] }}
+            </div>
+
+            <span>
+                {{ session["username"] }}
+            </span>
+
+        </a>
+
+        {% else %}
+
+        <a href="/login" class="profile-btn">
+
+            <div class="profile-avatar">
+                ?
+            </div>
+
+            <span>
+                Войти
+            </span>
+
+        </a>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<!-- ========================================= -->
+<!-- FLOATING CATALOG -->
+<!-- ========================================= -->
+
+<div
+class="catalog-overlay"
+id="catalogOverlay"
+>
+
+    <div class="catalog-sidebar">
+
+        <!-- TOP -->
+
+        <div class="catalog-top">
+
+            <h2>
+                Каталог
+            </h2>
+
+            <button
+            class="close-btn"
+            onclick="closeCatalog()"
+            >
+                ✕
+            </button>
+
+        </div>
+
+        <!-- LINKS -->
+
+        <div class="catalog-links">
+
+            <a href="/brand/1">BMW</a>
+            <a href="/brand/2">Mercedes</a>
+            <a href="/brand/3">Audi</a>
+            <a href="/brand/4">Toyota</a>
+            <a href="/brand/5">Lexus</a>
+            <a href="/brand/6">Porsche</a>
+            <a href="/brand/7">Volkswagen</a>
+            <a href="/brand/8">Hyundai</a>
+            <a href="/brand/9">Kia</a>
+            <a href="/brand/10">Nissan</a>
+            <a href="/brand/11">Lada</a>
+            <a href="/brand/12">Saab</a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ========================================= -->
+<!-- CONTENT -->
+<!-- ========================================= -->
+
+<div class="container">
+
+    {% block content %}
+    {% endblock %}
+
+</div>
+
+<!-- ========================================= -->
+<!-- FOOTER -->
+<!-- ========================================= -->
+
+<div class="footer">
+    © 2026 AUTOLUX — Premium Auto Parts Marketplace
+</div>
+
+<!-- ========================================= -->
+<!-- JS -->
+<!-- ========================================= -->
+
+<script>
+
+function openCatalog(){
+
+    document
+    .getElementById("catalogOverlay")
+    .classList.add("active")
+
+}
+
+function closeCatalog(){
+
+    document
+    .getElementById("catalogOverlay")
+    .classList.remove("active")
+
+}
+
+</script>
+
+</body>
+</html>

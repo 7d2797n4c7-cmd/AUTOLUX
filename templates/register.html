@@ -1,0 +1,41 @@
+<!-- ========================================= -->
+<!-- templates/register.html -->
+<!-- ========================================= -->
+
+{% extends "base.html" %}
+{% block content %}
+
+<form
+method="POST"
+class="auth-card"
+>
+
+<h1>
+Регистрация
+</h1>
+
+<input
+type="text"
+name="username"
+placeholder="Логин"
+required
+>
+
+<input
+type="password"
+name="password"
+placeholder="Пароль"
+required
+>
+
+<button class="btn">
+Создать аккаунт
+</button>
+
+<a href="/login">
+Уже есть аккаунт?
+</a>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,114 @@
+<!-- ========================================= -->
+<!-- templates/news.html -->
+<!-- ========================================= -->
+
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero-v3">
+
+    <div class="hero-left">
+
+        <div class="hero-tag">
+            №1 АВТОМАРКЕТПЛЕЙС КАЗАХСТАНА
+        </div>
+
+        <h1>
+
+            ПРЕМИУМ
+            ЗАПЧАСТИ
+
+            <span>
+                ДЛЯ ВАШЕГО АВТО
+            </span>
+
+        </h1>
+
+        <p>
+
+            Более 50 000 товаров,
+            масла, фильтры, ТО,
+            кузовные детали и автохимия.
+
+        </p>
+
+       <div class="hero-buttons">
+
+    <a
+    href="#"
+    onclick="openCatalog()"
+    class="hero-main-btn"
+    >
+        Каталог запчастей
+    </a>
+
+    <a
+    href="/profile"
+    class="hero-secondary-btn"
+    >
+        Мои заказы
+    </a>
+
+</div>
+    </div>
+
+    <div class="hero-right">
+
+    <img
+    src="/static/hero-car.png"
+    class="hero-car"
+    >
+
+</div>
+
+
+
+</section>
+
+<p class="hero-subtitle">
+Главные автомобильные новости СНГ,
+Казахстана и мирового автопрома.
+</p>
+
+<div class="news-grid">
+
+{% for n in news %}
+
+<div class="news-card">
+
+<div
+class="news-image"
+style="
+background-image:url('/static/news-banner.jpg');
+"
+>
+    <div class="news-overlay"></div>
+</div>
+
+<div class="news-content">
+
+<h2>
+{{ n.title }}
+</h2>
+
+<p>
+{{ n.text|safe }}
+</p>
+
+<a
+href="{{ n.link }}"
+target="_blank"
+class="btn"
+>
+Читать
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

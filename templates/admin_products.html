@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="admin-header">
+
+    <h1>
+        Товары
+    </h1>
+
+    <a
+    href="/admin/add-product"
+    class="btn"
+    >
+        + Добавить товар
+    </a>
+
+</div>
+
+<div class="admin-table">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Название</th>
+<th>Модель</th>
+<th>Цена</th>
+<th>Остаток</th>
+<th>Продано</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for p in products %}
+
+<tr>
+
+<td>{{ p[0] }}</td>
+
+<td>{{ p[1] }}</td>
+
+<td>{{ p[5] }}</td>
+
+<td>{{ p[2] }} ₸</td>
+
+<td>
+
+{% if p[3] <= 5 %}
+
+<span class="stock-danger">
+
+{{ p[3] }}
+
+</span>
+
+{% else %}
+
+<span class="stock-ok">
+
+{{ p[3] }}
+
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+{{ p[4] }}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

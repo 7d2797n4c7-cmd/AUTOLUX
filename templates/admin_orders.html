@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>
+Заказы
+</h1>
+
+<div class="admin-table">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Клиент</th>
+<th>Товар</th>
+<th>Сумма</th>
+<th>Статус</th>
+<th>Дата</th>
+<th>Управление</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for o in orders %}
+
+<tr>
+
+<td>{{ o[0] }}</td>
+<td>{{ o[1] }}</td>
+<td>{{ o[2] }}</td>
+<td>{{ o[3] }} ₸</td>
+<td>{{ o[4] }}</td>
+<td>{{ o[5] }}</td>
+
+<td>
+
+<form
+action="/admin/change-status/{{ o[0] }}"
+method="POST"
+>
+
+<select name="status">
+
+<option value="1">Новый</option>
+<option value="2">Подтвержден</option>
+<option value="3">Сборка</option>
+<option value="4">Отправлен</option>
+<option value="5">Доставлен</option>
+
+
+</select>
+
+<button class="btn">
+Обновить
+</button>
+
+</form>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

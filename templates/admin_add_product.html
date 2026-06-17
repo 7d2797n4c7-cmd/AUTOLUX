@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>
+Добавить товар
+</h1>
+
+<form
+method="POST"
+class="admin-form"
+>
+
+<input
+name="title"
+placeholder="Название товара"
+required
+>
+
+<textarea
+name="description"
+placeholder="Описание"
+required
+></textarea>
+
+<input
+name="price"
+type="number"
+placeholder="Цена"
+required
+>
+
+<input
+name="brand"
+placeholder="Бренд товара"
+required
+>
+
+<input
+name="image"
+placeholder="/static/products/image.webp"
+required
+>
+
+<select
+name="model_id"
+required
+>
+
+{% for m in models %}
+
+<option value="{{ m[0] }}">
+
+{{ m[1] }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+<select
+name="category_id"
+required
+>
+
+<option value="1">
+ТО
+</option>
+
+<option value="2">
+Запчасти
+</option>
+
+</select>
+
+<button class="btn">
+
+Сохранить товар
+
+</button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,368 @@
+<!-- ========================================= -->
+<!-- FULL templates/buy.html -->
+<!-- FIX SELECT BUG -->
+<!-- ========================================= -->
+
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="buy-title">
+Оформление заказа
+</h1>
+
+<div class="buy-grid">
+
+    <!-- ========================================= -->
+    <!-- PRODUCT -->
+    <!-- ========================================= -->
+
+    <div class="buy-product">
+
+        <img
+        src="{{ product[4] }}"
+        class="buy-image"
+        >
+
+        <div class="buy-info">
+
+            <h2>
+                {{ product[1] }}
+            </h2>
+
+            <p>
+                {{ product[2] }}
+            </p>
+
+            <div class="buy-brand">
+                {{ product[5] }}
+            </div>
+
+            <div class="buy-price">
+                {{ product[3] }} ₸
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ========================================= -->
+    <!-- FORM -->
+    <!-- ========================================= -->
+
+    <form
+    method="POST"
+    class="buy-form"
+    >
+
+        <input
+        type="text"
+        name="full_name"
+        placeholder="ФИО"
+        required
+        >
+
+        <input
+        type="text"
+        name="phone"
+        placeholder="+7 777 777 77 77"
+        required
+        >
+
+        <!-- ========================================= -->
+        <!-- SELECT FIX -->
+        <!-- ========================================= -->
+
+        <select
+        name="city_id"
+        required
+        class="custom-select"
+        >
+
+            <option value="">
+                Город доставки
+            </option>
+
+            {% for c in cities %}
+
+            <option value="{{ c[0] }}">
+
+                {{ c[1] }}
+                —
+                {{ c[2] }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <input
+        type="text"
+        name="address"
+        placeholder="Адрес доставки"
+        required
+        >
+
+        <select
+        name="payment_method_id"
+        required
+        class="custom-select"
+        >
+
+            <option value="">
+                Способ оплаты
+            </option>
+
+            {% for p in payments %}
+
+            <option value="{{ p[0] }}">
+                {{ p[1] }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <textarea
+        name="comment"
+        placeholder="Комментарий к заказу"
+        ></textarea>
+
+        <button class="btn buy-btn">
+            Подтвердить заказ
+        </button>
+
+    </form>
+
+</div>
+
+<style>
+
+/* ========================================= */
+/* TITLE */
+/* ========================================= */
+
+.buy-title{
+
+font-size:64px;
+font-weight:900;
+
+margin-bottom:40px;
+}
+
+/* ========================================= */
+/* GRID */
+/* ========================================= */
+
+.buy-grid{
+
+display:grid;
+
+grid-template-columns:
+1fr 1fr;
+
+gap:32px;
+}
+
+/* ========================================= */
+/* PRODUCT */
+/* ========================================= */
+
+.buy-product{
+
+padding:32px;
+
+border-radius:32px;
+
+background:
+rgba(255,255,255,.05);
+
+border:
+1px solid rgba(255,255,255,.08);
+
+backdrop-filter:
+blur(14px);
+}
+
+/* ========================================= */
+/* IMAGE */
+/* ========================================= */
+
+.buy-image{
+
+width:100%;
+height:340px;
+
+object-fit:cover;
+
+border-radius:24px;
+
+margin-bottom:28px;
+}
+
+/* ========================================= */
+/* INFO */
+/* ========================================= */
+
+.buy-info h2{
+
+font-size:40px;
+font-weight:900;
+
+margin-bottom:16px;
+}
+
+.buy-info p{
+
+opacity:.7;
+
+line-height:1.7;
+
+margin-bottom:20px;
+}
+
+.buy-brand{
+
+display:inline-block;
+
+padding:
+10px 16px;
+
+border-radius:16px;
+
+background:
+rgba(255,255,255,.06);
+
+margin-bottom:22px;
+}
+
+.buy-price{
+
+font-size:48px;
+font-weight:900;
+}
+
+/* ========================================= */
+/* FORM */
+/* ========================================= */
+
+.buy-form{
+
+padding:32px;
+
+border-radius:32px;
+
+background:
+rgba(255,255,255,.05);
+
+border:
+1px solid rgba(255,255,255,.08);
+
+display:flex;
+flex-direction:column;
+gap:18px;
+
+backdrop-filter:
+blur(14px);
+}
+
+/* ========================================= */
+/* INPUTS */
+/* ========================================= */
+
+.buy-form input,
+.buy-form textarea,
+.custom-select{
+
+width:100%;
+
+height:60px;
+
+padding:0 18px;
+
+border:none;
+
+border-radius:18px;
+
+background:
+rgba(255,255,255,.08);
+
+color:white;
+
+font-size:15px;
+
+outline:none;
+}
+
+/* ========================================= */
+/* SELECT OPTIONS FIX */
+/* ========================================= */
+
+.custom-select option{
+
+background:#09111f;
+
+color:white;
+}
+
+/* ========================================= */
+/* TEXTAREA */
+/* ========================================= */
+
+.buy-form textarea{
+
+height:150px;
+
+padding-top:18px;
+
+resize:none;
+}
+
+/* ========================================= */
+/* BUTTON */
+/* ========================================= */
+
+.buy-btn{
+
+height:62px;
+
+font-size:16px;
+font-weight:800;
+}
+
+/* ========================================= */
+/* MOBILE */
+/* ========================================= */
+
+@media(max-width:900px){
+
+.buy-grid{
+
+grid-template-columns:1fr;
+}
+
+.buy-title{
+
+font-size:42px;
+}
+
+.buy-image{
+
+height:260px;
+}
+
+.buy-info h2{
+
+font-size:30px;
+}
+
+.buy-price{
+
+font-size:38px;
+}
+
+}
+
+</style>
+
+{% endblock %}

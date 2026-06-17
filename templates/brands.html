@@ -1,0 +1,125 @@
+<!-- templates/brands.html -->
+
+{% extends "base.html" %}
+{% block content %}
+
+<h1 style="
+font-size:56px;
+font-weight:700;
+margin-bottom:45px;
+">
+Марки автомобилей
+</h1>
+
+<div class="grid">
+
+{% for b in brands %}
+
+<div class="card brand-card">
+
+<div class="brand-logo-wrap">
+
+<!-- ========================= -->
+<!-- LOGO PATH -->
+<!-- b[2] = IMAGE PATH -->
+<!-- ========================= -->
+
+<img
+src="{{ b[2] }}"
+class="brand-logo"
+alt="{{ b[1] }}"
+>
+
+</div>
+
+<div class="card-content">
+
+<h2 class="brand-title">
+{{ b[1] }}
+</h2>
+
+<a
+href="/brand/{{ b[0] }}"
+class="btn"
+>
+Открыть
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<style>
+
+.brand-card{
+
+padding:26px;
+
+text-align:center;
+
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+
+min-height:260px;
+}
+
+.brand-logo-wrap{
+
+height:120px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+margin-bottom:20px;
+}
+
+.brand-logo{
+
+max-width:170px;
+max-height:90px;
+
+width:auto;
+height:auto;
+
+object-fit:contain;
+
+display:block;
+
+margin:auto;
+
+transition:.35s;
+}
+
+.brand-card:hover .brand-logo{
+
+transform:scale(1.06);
+
+}
+
+.brand-title{
+
+font-size:30px;
+font-weight:700;
+
+margin-bottom:24px;
+
+background:
+linear-gradient(
+45deg,
+#ffffff,
+#c7fdf8
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+</style>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="promo-title">
+    АКЦИИ AUTOLUX
+</h1>
+
+<div class="promo-grid">
+
+{% for p in promotions %}
+
+<div class="promo-card">
+
+    <img src="{{ p[4] }}">
+
+    <div class="promo-content">
+
+        <div class="promo-discount">
+            -{{ p[3] }}%
+        </div>
+
+        <h2>
+            {{ p[1] }}
+        </h2>
+
+        <p>
+            {{ p[2] }}
+        </p>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}
