@@ -25,15 +25,14 @@ app.secret_key = "AUTOLUX_SECRET"
 # DATABASE
 # =========================================
 
+import os
+import psycopg2
+
+
 def db():
 
     return psycopg2.connect(
-
-        dbname="autolux",
-        user="postgres",
-        password="142536",
-        host="localhost"
-
+        os.environ["DATABASE_URL"]
     )
 
 # =========================================
